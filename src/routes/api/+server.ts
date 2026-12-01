@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { MONGO_MONGODB_URI } from '$app/env/private';
+import { MONGODB_URI } from '$app/env/private';
 import { BSON, MongoClient } from "mongodb";
 import { attachDatabasePool } from "@vercel/functions";
 const EJSON = BSON.EJSON;
@@ -8,10 +8,10 @@ const EJSON = BSON.EJSON;
 
 export const GET: RequestHandler = async({ url }) => {
 
-	console.log(MONGO_MONGODB_URI);
+	console.log(MONGODB_URI);
 
 
-	const client = new MongoClient(MONGO_MONGODB_URI);
+	const client = new MongoClient(MONGODB_URI);
 	attachDatabasePool(client);
 
 
